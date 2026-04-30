@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0b14}
+body{font-family:Georgia,serif;color:#f0ece4;min-height:620px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.page{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 36px 60px;position:relative;z-index:10;width:100%;min-height:620px;animation:pgIn 0.6s ease both}
+.page.on{display:flex}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#mascot{position:fixed;bottom:32px;right:20px;z-index:50;cursor:pointer;text-align:center;user-select:none}
+#mascot pre{font-size:11px;line-height:1.35;color:#c9a96e;font-family:monospace;transition:transform 0.15s}
+#mascot:hover pre{transform:scale(1.08)}
+#moodlabel{font-size:10px;color:rgba(201,169,110,0.5);font-family:sans-serif;margin-top:3px;min-height:14px}
+
+/* GIFT */
+.gift-scene{position:relative;width:140px;height:180px;margin:0 auto 16px}
+#boxcat{position:absolute;top:0;left:50%;transform:translateX(-50%);font-family:monospace;font-size:12px;line-height:1.4;color:#c9a96e;white-space:pre;text-align:center;z-index:10;transition:transform 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.35s}
+.gift-body{position:absolute;bottom:0;left:10px;width:120px;height:90px;background:linear-gradient(135deg,#c9a96e,#b8934a);border-radius:8px;box-shadow:0 4px 24px rgba(201,169,110,0.2)}
+.gift-shine{position:absolute;bottom:14px;left:20px;width:28px;height:52px;background:rgba(255,255,255,0.08);border-radius:4px}
+.gift-ribbon-v{position:absolute;bottom:0;left:65px;width:10px;height:90px;background:rgba(139,94,60,0.65);border-radius:2px;z-index:2}
+.gift-ribbon-h{position:absolute;bottom:44px;left:10px;width:120px;height:10px;background:rgba(139,94,60,0.65);border-radius:2px;z-index:2}
+.gift-lid{position:absolute;bottom:90px;left:4px;width:132px;height:34px;background:linear-gradient(135deg,#d4a855,#a07030);border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,0.3);transition:transform 0.75s cubic-bezier(0.34,1.56,0.64,1),opacity 0.55s;z-index:6}
+.gift-lid-ribbon{position:absolute;top:0;left:51px;width:10px;height:34px;background:rgba(139,94,60,0.65)}
+.gift-bow{position:absolute;bottom:120px;left:50%;transform:translateX(-50%);font-size:32px;line-height:1;z-index:7;transition:transform 0.75s cubic-bezier(0.34,1.56,0.64,1),opacity 0.55s;animation:bowPulse 2.5s ease-in-out infinite}
+@keyframes bowPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.1)}}
+.gift-scene.open .gift-lid{transform:translateY(-70px) rotate(-20deg);opacity:0}
+.gift-scene.open .gift-bow{transform:translateX(-50%) translateY(-70px) rotate(-20deg);opacity:0;animation:none}
+.gift-scene.open #boxcat{transform:translateX(-50%) translateY(-70px)}
+
+/* PHOTOS — 3 ใบเรียงข้างกัน pop พร้อมกัน */
+.photo-row{display:flex;gap:10px;justify-content:center;align-items:flex-start;margin:0 auto 18px;width:100%}
+.photo-card{width:90px;flex-shrink:0;border-radius:10px;border:1.5px solid rgba(201,169,110,0.25);background:rgba(201,169,110,0.07);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:10px 6px;opacity:0;transform:translateY(30px) scale(0.85);transition:opacity 0.5s,transform 0.5s}
+.photo-card.pop{opacity:1;transform:translateY(0) scale(1)}
+.photo-card:nth-child(1){transition-delay:0s}
+.photo-card:nth-child(2){transition-delay:0.12s}
+.photo-card:nth-child(3){transition-delay:0.24s}
+.photo-card .pic{font-size:26px;opacity:0.38}
+.photo-card .lbl{font-size:9px;color:rgba(240,236,228,0.28);letter-spacing:0.06em;text-transform:uppercase;font-family:sans-serif;text-align:center}
+
+/* CAKE — ชมพู */
+.cake-scene{position:relative;width:180px;margin:0 auto 10px;cursor:pointer}
+.candle-top{position:absolute;top:-46px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:10}
+.c-glow{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,210,0.55) 0%,transparent 70%);position:absolute;top:-14px;animation:glowP 0.9s ease-in-out infinite alternate}
+@keyframes glowP{0%{opacity:0.5;transform:scale(0.85)}100%{opacity:1;transform:scale(1.15)}}
+.c-flame{width:16px;height:26px;background:radial-gradient(ellipse at bottom,#fff 0%,#ffe000 35%,#ff8800 65%,transparent 100%);border-radius:50% 50% 28% 28%;animation:flicker 0.22s ease-in-out infinite alternate;transform-origin:bottom center;filter:drop-shadow(0 0 8px rgba(255,180,0,0.7))}
+@keyframes flicker{0%{transform:scaleX(1) rotate(-3deg)}100%{transform:scaleX(0.8) rotate(3deg)}}
+.c-flame.out{display:none}
+.c-smoke{width:3px;height:0;background:linear-gradient(transparent,rgba(200,200,200,0.5));border-radius:2px;display:none;transition:height 0.5s}
+.c-body{width:14px;height:36px;background:linear-gradient(180deg,#ffe4f0,#f4a3c8);border-radius:3px 3px 2px 2px}
+/* top layer — ชมพูอ่อน */
+.cake-top-layer{width:140px;height:38px;background:linear-gradient(180deg,#ffe4f0,#f9c4dc);border-radius:12px 12px 0 0;margin:0 auto;position:relative;box-shadow:0 -2px 10px rgba(244,163,200,0.25)}
+.cake-top-layer::after{content:'';position:absolute;top:6px;left:10px;right:10px;height:7px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.3) 0,rgba(255,255,255,0.3) 8px,transparent 8px,transparent 16px);border-radius:4px}
+/* drip ชมพู */
+.drip{position:absolute;top:-7px;width:10px;border-radius:0 0 6px 6px;background:rgba(255,200,220,0.7)}
+/* mid layer — ชมพูเข้ม */
+.cake-mid-layer{width:160px;height:44px;background:linear-gradient(180deg,#e87aaa,#c9567a);margin:0 auto;position:relative}
+.cake-mid-layer::before{content:'🍓🍓🍓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;letter-spacing:4px}
+/* bot layer — ชมพูกลาง */
+.cake-bot-layer{width:180px;height:50px;background:linear-gradient(180deg,#f4a3c8,#d4608a);border-radius:0 0 16px 16px;margin:0 auto;box-shadow:0 6px 20px rgba(200,80,130,0.3)}
+.cake-plate{width:200px;height:12px;background:linear-gradient(180deg,rgba(240,236,228,0.12),rgba(240,236,228,0.04));border-radius:50%;margin:0 auto}
+
+/* FINALE */
+#finale{display:none;position:fixed;inset:0;z-index:60;background:#0d0b14;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+#finale.show{display:flex;animation:pgIn 1s ease}
+#finaleStars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#finalecat{font-size:20px;line-height:1.5;color:#c9a96e;font-family:monospace;margin-bottom:8px;animation:bounceIn 0.7s ease;cursor:pointer;user-select:none;transition:transform 0.15s;position:relative;z-index:10}
+#finalecat:hover{transform:scale(1.08)}
+#finalecat:active{transform:scale(0.92)}
+@keyframes bounceIn{0%{transform:scale(0.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+#reactLabel{font-size:12px;color:rgba(201,169,110,0.55);font-family:sans-serif;margin-bottom:14px;min-height:16px;transition:all 0.3s}
+#finaleMsg{font-size:18px;color:#f0ece4;font-style:italic;line-height:1.7;max-width:310px;margin-bottom:18px;opacity:0;transition:opacity 1s 0.5s;white-space:pre-line}
+#finaleMsg.show{opacity:1}
+#finaleSub{font-size:12px;color:rgba(240,236,228,0.42);font-family:sans-serif;opacity:0;transition:opacity 1s 1.4s}
+#finaleSub.show{opacity:1}
+.react-popup{position:fixed;font-size:22px;pointer-events:none;user-select:none;z-index:70;animation:reactPop 1.2s ease forwards}
+@keyframes reactPop{0%{opacity:1;transform:translateY(0) scale(0.5)}60%{opacity:1;transform:translateY(-60px) scale(1.2)}100%{opacity:0;transform:translateY(-100px) scale(0.9)}}
+
+.btn{padding:13px 36px;border-radius:50px;border:1.5px solid rgba(201,169,110,0.55);background:transparent;color:#e8d5a3;font-family:Georgia,serif;font-size:14px;cursor:pointer;letter-spacing:0.09em;text-transform:uppercase;transition:all 0.25s}
+.btn:hover{background:rgba(201,169,110,0.1);border-color:#c9a96e}
+.btn:active{transform:scale(0.96)}
+.ch{padding:13px 18px;border-radius:12px;border:1px solid rgba(240,236,228,0.1);background:rgba(240,236,228,0.04);color:#f0ece4;font-size:14px;cursor:pointer;text-align:left;font-family:sans-serif;transition:all 0.2s;width:100%}
+.ch:hover{background:rgba(201,169,110,0.08);border-color:rgba(201,169,110,0.3)}
+#ov{position:fixed;inset:0;background:#0d0b14;z-index:40;pointer-events:none;opacity:0;transition:opacity 1.2s}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.dots{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(240,236,228,0.18);transition:background 0.3s}
+.dot.on{background:#c9a96e}
+.divider{width:48px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,0.4),transparent);margin:12px auto}
+#wishbox{display:none;margin-top:14px;width:100%;max-width:300px;animation:pgIn 0.6s ease}
+#wishbox p{font-size:12px;color:rgba(240,236,228,0.4);margin-bottom:8px;font-family:sans-serif}
+#wishbox textarea{width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(201,169,110,0.3);background:rgba(255,255,255,0.04);color:#f0ece4;font-family:sans-serif;font-size:13px;resize:none;outline:none}
+#wishbox textarea::placeholder{color:rgba(240,236,228,0.25)}
+</style></head><body>
+<canvas id="sc" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas>
+<div id="fx"></div>
+<div id="ov"></div>
+
+<div id="finale">
+  <div id="finaleStars"></div>
+  <pre id="finalecat" onclick="reactCat(event)"> /\_/\
+( ^w^ )
+ &gt; ♡ &lt;</pre>
+  <div id="reactLabel">tap the cat~ 🐾</div>
+  <div id="finaleMsg"></div>
+  <div id="finaleSub">🌠 ขอให้ทุกคำอธิษฐานเป็นจริงนะเหมี๊ยวเพี้ยงๆๆๆ</div>
+</div>
+
+<div id="mascot" onclick="catClick()">
+  <pre id="mcat"> /\_/\
+( o.o )
+ &gt; ^ &lt;</pre>
+  <div id="moodlabel">tap me~</div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page on" id="p1">
+  <p style="font-size:11px;color:rgba(240,236,228,0.28);letter-spacing:0.12em;font-family:sans-serif;text-transform:uppercase;margin-bottom:6px">this was made for</p>
+  <p style="font-size:22px;color:#c9a96e;font-style:italic;margin-bottom:16px">[My favorite person]</p>
+  <div class="gift-scene" id="gbox">
+    <pre id="boxcat"> /\_/\
+( o.o )
+ &gt; ^ &lt;</pre>
+    <div class="gift-bow">🎀</div>
+    <div class="gift-lid"><div class="gift-lid-ribbon"></div></div>
+    <div class="gift-body"><div class="gift-shine"></div></div>
+    <div class="gift-ribbon-v"></div>
+    <div class="gift-ribbon-h"></div>
+  </div>
+  <p style="font-size:23px;color:#f0ece4;line-height:1.4;margin-bottom:8px">I have something<br>for you…</p>
+  <div class="divider"></div>
+  <p style="font-size:12px;color:rgba(240,236,228,0.32);letter-spacing:0.1em;font-family:sans-serif;text-transform:uppercase;margin-bottom:22px">just for you</p>
+  <button class="btn" onclick="openGift()">Open</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <p style="font-size:13px;color:rgba(240,236,228,0.32);letter-spacing:0.08em;font-family:sans-serif;text-transform:uppercase;margin-bottom:16px">a quick question</p>
+  <p style="font-size:26px;font-style:italic;color:#f0ece4;line-height:1.45;margin-bottom:6px">Do you know<br>what today is?</p>
+  <div class="divider"></div>
+  <p style="font-size:12px;color:rgba(240,236,228,0.3);margin-bottom:28px;font-family:sans-serif">choose carefully…</p>
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:320px;width:100%;margin:0 auto">
+    <button class="ch" onclick="ans(this,false,'Nyaa~ wrong! 😼')">A — Just a normal day</button>
+    <button class="ch" onclick="ans(this,true,'')">B — Something special ✨</button>
+    <button class="ch" onclick="ans(this,false,'Purr... you forgot? 😿')">C — I forgot 😅</button>
+  </div>
+  <p id="tm" style="margin-top:14px;font-size:13px;font-style:italic;color:rgba(201,169,110,0.8);min-height:20px;font-family:sans-serif"></p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <p style="font-size:13px;color:rgba(240,236,228,0.32);letter-spacing:0.08em;font-family:sans-serif;text-transform:uppercase;margin-bottom:16px">memories</p>
+  <div class="photo-row" id="photoRow">
+    <div class="photo-card" id="pc1"><span class="pic">📷</span><span class="lbl">memory 1</span></div>
+    <div class="photo-card" id="pc2"><span class="pic">📷</span><span class="lbl">memory 2</span></div>
+    <div class="photo-card" id="pc3"><span class="pic">📷</span><span class="lbl">memory 3</span></div>
+  </div>
+  <p style="font-size:19px;font-style:italic;color:rgba(240,236,228,0.82);line-height:1.75;max-width:280px;margin:0 auto">"This moment…<br>I still remember it."</p>
+  <div class="divider"></div>
+  <button class="btn" style="margin-top:8px" onclick="playClick();go(4)">Next →</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div style="display:flex;flex-direction:column;gap:24px;max-width:300px;margin:0 auto 40px">
+    <p id="el1" style="font-size:22px;font-style:italic;color:rgba(240,236,228,0.05);line-height:1.55;transition:color 1.3s,transform 1s;transform:translateY(12px)">"พอดีเค้าคิดไม่ออก<br>ว่าจะให้อะไรคุณดี…"</p>
+    <p id="el2" style="font-size:22px;font-style:italic;color:rgba(240,236,228,0.05);line-height:1.55;transition:color 1.3s,transform 1s;transform:translateY(12px)">"เค้าเลยสร้างอันนี้ให้เลยละกันน."</p>
+  </div>
+  <button id="nb4" class="btn" onclick="playClick();startBlackout()" style="opacity:0;pointer-events:none;transition:opacity 0.8s">Next →</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <div class="cake-scene" onclick="blowCandle()">
+    <div class="candle-top">
+      <div class="c-glow" id="cglow"></div>
+      <div class="c-flame" id="flame"></div>
+      <div class="c-smoke" id="csmoke"></div>
+      <div class="c-body"></div>
+    </div>
+    <div style="position:relative">
+      <div class="cake-top-layer">
+        <div class="drip" style="left:18px;height:13px"></div>
+        <div class="drip" style="left:44px;height:9px"></div>
+        <div class="drip" style="left:72px;height:15px"></div>
+        <div class="drip" style="left:100px;height:10px"></div>
+        <div class="drip" style="left:118px;height:7px"></div>
+      </div>
+      <div class="cake-mid-layer"></div>
+      <div class="cake-bot-layer"></div>
+    </div>
+    <div class="cake-plate"></div>
+  </div>
+  <p id="blowhint" style="font-size:11px;color:rgba(244,163,200,0.55);margin-bottom:10px;font-family:sans-serif">👆 ฟังเพลงให้จบค่อยเป่าเทียนนะคะ</p>
+  <p style="font-size:30px;color:#e8d5a3;line-height:1.4;margin-bottom:2px">Happy Birthday,</p>
+  <p style="font-size:30px;color:#c9a96e;font-style:italic;margin-bottom:0">[My fav person]</p>
+  <div class="divider"></div>
+  <p style="font-size:14px;color:rgba(240,236,228,0.55);line-height:1.9;max-width:290px;font-family:sans-serif">I didn't just make this for fun…<br>I made it because you matter to me.<br>แก่ขึ้นอีกปีแล้ว แต่ก็ยังน่ารักเหมือนเดิม ขอให้เราได้ทุกอย่างที่หวัง  แล้วถ้าวันไหนไม่โอเค ก็มีพี่นี่แหละที่จะอยู่ข้างๆเสมอ ขอให้มีแต่เรื่องดีๆเข้ามา เหนื่อยน้อยลง ยิ้มเยอะขึ้น แล้วก็ขอให้มีพี่อยู่ในช่วงเวลาน่ารักๆของเราไปเรื่อยๆนะะ❤️;</p>
+  <p id="bq" style="font-family:Georgia,serif;font-size:18px;font-style:italic;color:rgba(240,236,228,0.9);margin-top:10px;min-height:24px"></p>
+  <div id="wishbox">
+    <div class="divider"></div>
+    <p>🌠 ขอพรวันเกิดด้วยคับบ</p>
+    <textarea id="wi" rows="2" placeholder="ขออะไรก็ได้เลยยย..."></textarea>
+    <button class="btn" style="margin-top:10px;font-size:12px;padding:10px 24px" onclick="sendWish()">ส่ง ✨</button>
+  </div>
+</div>
+
+<div class="dots">
+  <div class="dot on" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+  <div class="dot" id="d4"></div>
+  <div class="dot" id="d5"></div>
+</div>
+
+<script>
+var cur=1,actx=null,ptmr=null,blown=false,catIdx=0,reactIdx=0,photoDone=false;
+var emos=['❤️','🌸','✨','💫','🎀','💕','🌟','😺','🌠'];
+var cols=['#f4a3c8','#e8d5a3','#f0ece4','#c9a96e','#c97a7a','#7ac9a0','#f4c4dc'];
+var cats=[
+  {face:' /\\_/\\\n( o.o )\n &gt; ^ &lt;',mood:'curious...',freq:[600,500],type:'sine',dur:0.2},
+  {face:' /\\_/\\\n( ^w^ )\n &gt; ♡ &lt;',mood:'happy~ ♡',freq:[700,900],type:'sine',dur:0.25},
+  {face:' /\\_/\\\n( &gt;w&lt; )\n &gt; ~ &lt;',mood:'playful!',freq:[800,600,900],type:'triangle',dur:0.15},
+  {face:' /\\_/\\\n( -.o )\n &gt; z &lt;',mood:'sleepy zzz',freq:[300,200],type:'sine',dur:0.4},
+  {face:' /\\_/\\\n( OAO )\n &gt; ! &lt;',mood:'SHOCKED!!!',freq:[1000,400],type:'square',dur:0.12},
+  {face:' /\\_/\\\n( T_T )\n &gt; ♡ &lt;',mood:'so touched…',freq:[400,350,300],type:'sine',dur:0.35},
+  {face:' /\\_/\\\n( =w= )\n &gt; ♡ &lt;',mood:'content~',freq:[500,520,500],type:'triangle',dur:0.3},
+];
+var reactions=[
+  {face:' /\\_/\\\n( ^w^ )\n &gt; ♡ &lt;',label:'purrr~ ♡',emoji:'💕',freq:[700,900],type:'sine'},
+  {face:' /\\_/\\\n( ùwú )\n &gt; ~ &lt;',label:'คนเก่งของเค้า~',emoji:'🌸',freq:[600,750,900],type:'sine'},
+  {face:' /\\_/\\\n( &gt;w&lt; )\n &gt; ★ &lt;',label:'nyaa~!!',emoji:'✨',freq:[800,1000],type:'triangle'},
+  {face:' /\\_/\\\n( ˘ω˘ )\n &gt; z &lt;',label:'อยากให้คุณฝันดีทุกวัน...',emoji:'🍵',freq:[350,300],type:'sine'},
+  {face:' /\\_/\\\n( ;w; )\n &gt; ♡ &lt;',label:'อยากให้คุณแข็งแรงๆ...',emoji:'😿',freq:[400,350,300],type:'sine'},
+  {face:' /\\_/\\\n( ΦωΦ )\n &gt; !! &lt;',label:'LOVE!!!',emoji:'❤️‍🔥',freq:[900,1100,900],type:'triangle'},
+  {face:' /\\_/\\\n(*^ω^*)\n &gt; ♡ &lt;',label:'แมวแฮปๆคับบ!',emoji:'🎉',freq:[700,800,1000],type:'sine'},
+  {face:' /\\_/\\\n( ᵒᵕᵒ )\n &gt; ♡ &lt;',label:'meow meow~',emoji:'🐾',freq:[500,600],type:'sine'},
+];
+function ac(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function playCatSound(cat){try{var c=ac();cat.freq.forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=cat.type;o.frequency.value=f;var t=c.currentTime+i*(cat.dur||0.2)*0.7;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.18,t+0.03);g.gain.exponentialRampToValueAtTime(0.001,t+(cat.dur||0.2));o.start(t);o.stop(t+(cat.dur||0.2)+0.05);});}catch(e){}}
+function playReactSound(r){try{var c=ac();r.freq.forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=r.type;o.frequency.value=f;var t=c.currentTime+i*0.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.18,t+0.03);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);o.start(t);o.stop(t+0.28);});}catch(e){}}
+function playClick(){try{var c=ac(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);o.frequency.exponentialRampToValueAtTime(440,c.currentTime+0.1);g.gain.setValueAtTime(0.22,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.18);o.start();o.stop(c.currentTime+0.18);}catch(e){}}
+function playWrong(){try{var c=ac(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sawtooth';o.frequency.setValueAtTime(200,c.currentTime);o.frequency.exponentialRampToValueAtTime(100,c.currentTime+0.22);g.gain.setValueAtTime(0.18,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.24);o.start();o.stop(c.currentTime+0.24);}catch(e){}}
+function playCorrect(){try{var c=ac();[523,659,784].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+i*0.1);g.gain.linearRampToValueAtTime(0.2,c.currentTime+i*0.1+0.02);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.1+0.25);o.start(c.currentTime+i*0.1);o.stop(c.currentTime+i*0.1+0.25);});}catch(e){}}
+function playBlow(){try{var c=ac(),buf=c.createBuffer(1,c.sampleRate*0.35,c.sampleRate),d=buf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)*0.35;var s=c.createBufferSource(),g=c.createGain();s.buffer=buf;s.connect(g);g.connect(c.destination);g.gain.value=0.3;s.start();}catch(e){}}
+function playBD(){try{var c=ac(),b=60/76;function n(f,s,d){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='triangle';o.frequency.value=f;var t=c.currentTime+s;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.22,t+0.04);g.gain.setValueAtTime(0.22,t+d-0.06);g.gain.linearRampToValueAtTime(0,t+d);o.start(t);o.stop(t+d+0.05);}
+var mel=[[392,0,b*.75],[392,b*.75,b*.25],[440,b,b],[392,b*2,b],[523,b*3,b],[494,b*4,b*2],[392,b*6,b*.75],[392,b*6.75,b*.25],[440,b*7,b],[392,b*8,b],[587,b*9,b],[523,b*10,b*2],[392,b*12,b*.75],[392,b*12.75,b*.25],[784,b*13,b],[659,b*14,b],[523,b*15,b],[494,b*16,b],[440,b*17,b*2],[698,b*19,b*.75],[698,b*19.75,b*.25],[659,b*20,b],[523,b*21,b],[587,b*22,b],[523,b*23,b*3]];
+var s2=b*27;mel.forEach(function(x){n(x[0],x[1],x[2]);n(x[0],x[1]+s2,x[2]);});}catch(e){}}
+function playFinale(){try{var c=ac();[261,329,392,523].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+i*0.08);g.gain.linearRampToValueAtTime(0.15,c.currentTime+i*0.08+0.1);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+2.5);o.start(c.currentTime+i*0.08);o.stop(c.currentTime+2.6);});}catch(e){}}
+
+(function(){var c=document.getElementById('sc');c.width=700;c.height=640;var cx=c.getContext('2d');for(var i=0;i<90;i++){cx.beginPath();cx.arc(Math.random()*700,Math.random()*640,Math.random()*1.3+0.2,0,Math.PI*2);cx.fillStyle='rgba(255,255,255,'+(0.15+Math.random()*0.55)+')';cx.fill();}})();
+
+function catClick(){catIdx=(catIdx+1)%cats.length;var cat=cats[catIdx];playCatSound(cat);document.getElementById('mcat').innerHTML=cat.face;document.getElementById('moodlabel').textContent=cat.mood;document.getElementById('mcat').style.transform='scale(1.2)';setTimeout(function(){document.getElementById('mcat').style.transform='scale(1)';},160);}
+
+function reactCat(e){
+  var r=reactions[reactIdx%reactions.length];reactIdx++;
+  playReactSound(r);
+  var el=document.getElementById('finalecat');
+  el.innerHTML=r.face;
+  el.style.transform='scale(1.25)';
+  setTimeout(function(){el.style.transform='scale(1)';},180);
+  document.getElementById('reactLabel').textContent=r.label;
+  var x=e?e.clientX:window.innerWidth/2,y=e?e.clientY:window.innerHeight/2;
+  for(var i=0;i<3;i++){(function(ii){setTimeout(function(){var p=document.createElement('div');p.className='react-popup';p.textContent=r.emoji;p.style.left=(x-20+Math.random()*40)+'px';p.style.top=(y-20)+'px';document.body.appendChild(p);setTimeout(function(){p.remove();},1300);},ii*120);if(!ii){spawnP();spawnP();};})(i);}
+}
+
+function show(n){for(var i=1;i<=5;i++){document.getElementById('p'+i).classList.remove('on');document.getElementById('d'+i).classList.remove('on');}document.getElementById('p'+n).classList.add('on');document.getElementById('d'+n).classList.add('on');cur=n;}
+function go(n){
+  show(n);
+  if(n===3)popPhotos();
+  if(n===4)startEmo();
+  if(n===5){setTimeout(function(){playBD();doConf();typeMsg();startPart();},250);}
+}
+
+function popPhotos(){
+  if(photoDone)return;photoDone=true;
+  setTimeout(function(){
+    document.getElementById('pc1').classList.add('pop');
+    document.getElementById('pc2').classList.add('pop');
+    document.getElementById('pc3').classList.add('pop');
+  },150);
+}
+
+function openGift(){playClick();document.getElementById('gbox').classList.add('open');setTimeout(function(){playCatSound(cats[4]);document.getElementById('boxcat').innerHTML=' /\\_/\\\n( OAO )\n &gt; ! &lt;';},380);startPart();setTimeout(function(){go(2);},2000);}
+function ans(btn,ok,msg){var all=document.querySelectorAll('.ch');all.forEach(function(c){c.disabled=true;c.style.opacity='0.38';});btn.style.opacity='1';if(ok){playCorrect();btn.style.background='rgba(88,160,110,0.18)';btn.style.borderColor='#58a06e';btn.style.color='#8adea8';setTimeout(function(){go(3);},1000);}else{playWrong();btn.style.background='rgba(190,80,80,0.13)';btn.style.borderColor='rgba(190,80,80,0.45)';btn.style.color='#f09090';document.getElementById('tm').textContent=msg;setTimeout(function(){all.forEach(function(c){c.disabled=false;c.style.opacity='1';c.style.background='rgba(240,236,228,0.04)';c.style.borderColor='rgba(240,236,228,0.1)';c.style.color='#f0ece4';});document.getElementById('tm').textContent='';},2400);}}
+function startEmo(){setTimeout(function(){var e=document.getElementById('el1');e.style.color='rgba(240,236,228,0.9)';e.style.transform='translateY(0)';playClick();},600);setTimeout(function(){var e=document.getElementById('el2');e.style.color='rgba(240,236,228,0.9)';e.style.transform='translateY(0)';playClick();},2000);setTimeout(function(){var b=document.getElementById('nb4');b.style.opacity='1';b.style.pointerEvents='auto';},3400);}
+function startBlackout(){var ov=document.getElementById('ov');ov.style.opacity='1';setTimeout(function(){go(5);setTimeout(function(){ov.style.opacity='0';},200);},1300);}
+function blowCandle(){if(blown)return;blown=true;playBlow();document.getElementById('flame').classList.add('out');document.getElementById('cglow').style.display='none';document.getElementById('blowhint').style.display='none';var sm=document.getElementById('csmoke');sm.style.display='block';sm.style.height='22px';doConf();setTimeout(function(){sm.style.height='0';setTimeout(function(){sm.style.display='none';},500);},1200);setTimeout(function(){document.getElementById('wishbox').style.display='block';},1600);}
+function sendWish(){var txt=document.getElementById('wi').value.trim();if(!txt)return;showFinale(txt);}
+function showFinale(wish){
+  playFinale();
+  for(var i=0;i<3;i++){setTimeout(doConf,i*600);}
+  for(var j=0;j<14;j++){setTimeout(spawnP,j*120);}
+  document.getElementById('finale').classList.add('show');
+  var fs=document.getElementById('finaleStars');
+  for(var k=0;k<55;k++){(function(){var s=document.createElement('div');s.textContent=['✨','🌸','💫','🌟','❤️','🩷'][Math.floor(Math.random()*6)];s.style.cssText='position:absolute;font-size:'+(12+Math.random()*14)+'px;left:'+Math.random()*100+'%;top:'+(-10+Math.random()*30)+'%;opacity:'+(0.4+Math.random()*0.5);fs.appendChild(s);var start=Date.now(),dur=3500+Math.random()*3500,delay=Math.random()*2500;setTimeout(function(){function f(){var t=(Date.now()-start)/dur;if(t>1){s.remove();return;}s.style.transform='translateY('+(t*300)+'px)';s.style.opacity=''+(1-t*0.9);requestAnimationFrame(f);}requestAnimationFrame(f);},delay);})();}
+  setTimeout(function(){var msg=document.getElementById('finaleMsg');msg.classList.add('show');var full='"'+wish+'"\n\n🌠 ขอให้สมหวังทุกอย่างเลยนะคะ\nสุขสันต์วันเกิดอีกรอบค่ะ ♡';var i=0;var t=setInterval(function(){msg.textContent=full.slice(0,i);i++;if(i>full.length)clearInterval(t);},38);},700);
+  setTimeout(function(){document.getElementById('finaleSub').classList.add('show');document.getElementById('mcat').innerHTML=cats[1].face;document.getElementById('moodlabel').textContent='อธิษฐานแล้ว~ ♡';playCatSound(cats[1]);},2200);
+}
+function spawnP(){var p=document.createElement('div');p.style.cssText='position:fixed;font-size:18px;bottom:5%;pointer-events:none;user-select:none;opacity:1;left:'+Math.random()*90+'%;z-index:65';p.textContent=emos[Math.floor(Math.random()*emos.length)];document.body.appendChild(p);var s=Date.now(),d=3500+Math.random()*2000,rot=(Math.random()>0.5?1:-1)*200;function f(){var t=(Date.now()-s)/d;if(t>=1){p.remove();return;}p.style.transform='translateY('+(t*-560)+'px) rotate('+(t*rot)+'deg)';p.style.opacity=''+(1-t);requestAnimationFrame(f);}requestAnimationFrame(f);}
+function startPart(){if(ptmr)return;spawnP();ptmr=setInterval(spawnP,950);}
+function doConf(){for(var i=0;i<60;i++){(function(){var c=document.createElement('div'),col=cols[Math.floor(Math.random()*cols.length)];c.style.cssText='position:fixed;width:7px;height:7px;background:'+col+';border-radius:'+(Math.random()>0.5?'50%':'2px')+';left:'+Math.random()*100+'%;top:-8px;pointer-events:none;z-index:65';document.body.appendChild(c);var delay=Math.random()*1500,dur=2200+Math.random()*2000;setTimeout(function(){var s=Date.now(),rot=Math.random()*720;function f(){var t=(Date.now()-s)/dur;if(t>=1){c.remove();return;}c.style.transform='translateY('+(t*640)+'px) rotate('+(t*rot)+'deg)';c.style.opacity=''+(1-t*0.8);requestAnimationFrame(f);}requestAnimationFrame(f);},delay);})();}}
+function typeMsg(){var el=document.getElementById('bq'),txt='"I\'m really glad you exist."',i=0;var cur2=document.createElement('span');cur2.style.cssText='display:inline-block;width:2px;height:1em;background:#c9a96e;margin-left:2px;vertical-align:middle';el.innerHTML='';el.appendChild(cur2);setInterval(function(){cur2.style.opacity=cur2.style.opacity==='0'?'1':'0';},500);setTimeout(function(){var t=setInterval(function(){el.textContent=txt.slice(0,i);el.appendChild(cur2);i++;if(i>txt.length)clearInterval(t);},65);},900);}
+</script>
+</body></html>
